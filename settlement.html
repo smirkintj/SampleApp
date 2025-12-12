@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Settlement Summary</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        .balance-positive { @apply bg-green-50 border-green-200 text-green-800; }
+        .balance-negative { @apply bg-red-50 border-red-200 text-red-800; }
+        .balance-settled { @apply bg-gray-50 border-gray-200 text-gray-600; }
+        .owed-amount { @apply font-medium text-blue-600; }
+        .settlement-row { @apply flex justify-between items-center py-2 px-3 rounded-lg border; }
+    </style>
+</head>
+<body class="bg-gray-100 min-h-screen">
+    <div class="container mx-auto px-4 py-8 max-w-4xl">
+        <!-- Header -->
+        <div class="bg-white rounded-lg shadow-md p-6 mb-6">
+            <h1 class="text-3xl font-bold text-gray-800 mb-4">Settlement Summary</h1>
+            
+            <!-- Add Expense Form -->
+            <div class="bg-blue-50 rounded-lg p-4 mb-6">
+                <h2 class="text-xl font-semibold text-gray-700 mb-3">Add Expense</h2>
+                <form id="expenseForm" class="grid grid-cols-1 md:grid-cols-4 gap-4">
+                    <input type="text" id="expenseDescription" placeholder="Description" 
+                           class="px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500">
+                    <input type="number" id="expenseAmount" placeholder="Amount" step="0.01" 
+                           class="px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500">
+                    <select id="expensePayer" 
+                            class="px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500">
+                        <option value="">Who paid?</option>
+                    </select>
+                    <select id="expenseParticipants" multiple 
+                            class="px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500">
+                    </select>
+                    <button type="submit" 
+                            class="bg-blue-600 text-white px-4 py-2 rounded-md hover:bg-blue-700 transition-colors col-span-1 md:col-span-4">
+                        Add Expense
+                    </button>
+                </form>
+            </div>
+
+            <!-- Participants Management -->
+            <div class="bg-green-50 rounded-lg p-4">
+                <h2 class="text-xl font-semibold text-gray-700 mb-3">Participants</h2>
+                <form id="participantForm" class="flex gap-2">
+                    <input type="text" id="participantName" placeholder="Add participant name" 
+                           class="flex-1 px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-green-500">
+                    <button type="submit" 
+                            class="bg-green-600 text-white px-4 py-2 rounded-md hover:bg-green-700 transition-colors">
+                        Add
+                    </button>
+                </form>
+                <div id="participantsList" class="mt-3 flex flex-wrap gap-2"></div>
+            </div>
+        </div>
+
+        <!-- Expenses List -->
+        <div class="bg-white rounded-lg shadow-md p-6 mb-6">
+            <h2 class="text-xl font-semibold text-gray-700 mb-4">Expenses</h2>
+            <div id="expensesList" class="space-y-2"></div>
+        </div>
+
+        <!-- Settlement Summary -->
+        <div class="bg-white rounded-lg shadow-md p-6 mb-6">
+            <h2 class="text-xl font-semibold text-gray-700 mb-4">Settlement Summary</h2>
+            
+            <!-- Per-Person Balances -->
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 mb-6" id="balancesGrid">
+            </div>
+
+            <!-- Settlement Transactions -->
+            <div class="space-y-2" id="settlementTransactions">
+            </div>
+        </div>
+
+        <!-- How Calculations Work -->
+        <div class="bg-white rounded-lg shadow-md p-6">
+            <button id="toggleExplanation" class="flex justify-between items-center w-full text-left">
+                <h2 class="text-xl font-semibold text-gray-700">How calculations work</h2>
+                <span id="explanationIcon" class="text-gray-500">▼</span>
+            </button>
+            <div id="explanation" class="mt-4 hidden">
+                <div class="bg-gray-50 rounded-lg p-4">
+                    <h3 class="font-semibold text-gray-700 mb-2">Step-by-step breakdown:</h3>
+                    <div id="calculationSteps" class="space-y-2 text-sm text-gray-600">
+                    </div>
+                    
+                    <h3 class="font-semibold text-gray-700 mb-2 mt-4">Sample calculation:</h3>
+                    <div id="sampleCalculation" class="text-sm text-gray-600">
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="settlement.js"></script>
+</body>
+</html>
