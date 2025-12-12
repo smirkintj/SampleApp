@@ -1,20 +1,108 @@
-<html>
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Payment Integration UI (Mock/Demo)</title>
+    <link rel="stylesheet" href="./styles.css" />
 
+    <!-- QR Code generator (client-side only) -->
+    <script src="https://cdn.jsdelivr.net/npm/qrcode@1.5.4/build/qrcode.min.js"></script>
 
+    <script defer src="./app.js"></script>
+  </head>
+  <body>
+    <header class="page-header">
+      <h1>Payment Integration UI <span class="badge">Mock / Demo</span></h1>
+      <p class="muted">
+        This page stores bank details <strong>only in your browser</strong> (localStorage). There is no backend.
+        Do not use real banking information.
+      </p>
+    </header>
 
-<head>
+    <main class="container">
+      <section class="card">
+        <div class="row row--space">
+          <h2>Participants & Bank Details</h2>
+          <button class="btn btn--ghost" id="resetDemoBtn" type="button">Reset demo data</button>
+        </div>
 
-<title>This is an app</title>
+        <form id="addParticipantForm" class="row" autocomplete="off">
+          <div class="field" style="flex: 1">
+            <label for="participantName">Participant name</label>
+            <input id="participantName" name="name" type="text" placeholder="e.g. Alice" required />
+            <div class="field__error" data-error-for="participantName"></div>
+          </div>
+          <button class="btn" type="submit">Add participant</button>
+        </form>
 
-</head>
+        <div id="participants"></div>
+      </section>
 
-<body>
+      <section class="card">
+        <h2>Settlements</h2>
+        <p class="muted">
+          Create mock settlement rows and generate QR codes for a specific payment. QR contents are demo payloads and not
+          compatible with real payment apps.
+        </p>
 
+        <form id="addSettlementForm" class="grid" autocomplete="off">
+          <div class="field">
+            <label for="settlementFrom">Payer</label>
+            <select id="settlementFrom" name="from" required></select>
+          </div>
+          <div class="field">
+            <label for="settlementTo">Payee</label>
+            <select id="settlementTo" name="to" required></select>
+          </div>
+          <div class="field">
+            <label for="settlementAmount">Amount</label>
+            <input id="settlementAmount" name="amount" type="number" inputmode="decimal" min="0.01" step="0.01" placeholder="10.00" required />
+          </div>
+          <div class="field" style="align-self: end">
+            <button class="btn" type="submit">Add settlement</button>
+          </div>
+          <div class="field field--full">
+            <div class="field__error" data-error-for="addSettlement"></div>
+          </div>
+        </form>
 
-<h>This is not an app</h>
+        <div id="settlements"></div>
+      </section>
 
-<p> LOGIN FORMMMM </p>
+      <section class="card">
+        <h2>Notes on Security</h2>
+        <ul class="muted">
+          <li>All data stays in your browser (localStorage). Clearing site data will remove it.</li>
+          <li>This is a UI demo and does not transmit or encrypt bank details.</li>
+          <li>QR codes generated here encode mock payment payloads for demonstration.</li>
+        </ul>
+      </section>
+    </main>
 
-</body>
+    <div id="toast" class="toast" role="status" aria-live="polite"></div>
 
+    <div id="qrModal" class="modal" aria-hidden="true">
+      <div class="modal__backdrop" data-action="close"></div>
+      <div class="modal__panel" role="dialog" aria-modal="true" aria-label="Payment QR">
+        <div class="modal__header">
+          <div>
+            <div class="modal__title" id="qrTitle">Payment QR</div>
+            <div class="modal__subtitle muted">Mock/demo payload. Do not use for real payments.</div>
+          </div>
+          <button class="btn btn--ghost" type="button" data-action="close">Close</button>
+        </div>
+        <div class="modal__content">
+          <div id="qrPreview" class="qr"></div>
+          <div class="field">
+            <label for="qrPayload">QR payload</label>
+            <textarea id="qrPayload" readonly rows="6"></textarea>
+            <div class="row">
+              <button class="btn" type="button" id="copyQrPayloadBtn">Copy payload</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </body>
 </html>
